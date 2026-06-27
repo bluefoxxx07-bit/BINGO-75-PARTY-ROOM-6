@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 บิงโก BINGO 75 PARTY ROOM 6 (มีเสียงภาษาไทย)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: radial-gradient(circle, #0a1128 0%, #02040a 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            text-align: center;
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+        }
+
+        h1 { 
+            font-size: 38px;
+            font-weight: 700;
+            margin: 0 0 10px 0; 
+            background: linear-gradient(45deg, #00f0ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+        }
+
+        .stats {
+            font-size: 18px;
+            color: #8da2bb;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        
+        #count {
+            color: #00f0ff;
+            font-weight: bold;
+            font-size: 22px;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+        }
+
+        .current-number {
+            font-size: 140px;
+            font-weight: 700;
+            color: #00f0ff;
+            margin: 20px auto;
+            width: 240px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #0b1a30 0%, #01050a 100%);
+            border-radius: 50%;
+            border: 6px solid #00f0ff;
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.5), inset 0 0 25px rgba(0, 240, 255, 0.3);
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .current-number.shaking {
+            animation: cageShake 0.15s infinite alternate;
+            border-color: #ff9900;
+            color: #ff9900;
+            box-shadow: 0 0 35px rgba(255, 153, 0, 0.6), inset 0 0 25px rgba(255, 153, 0, 0.3);
+            text-shadow: 0 0 20px rgba(255, 153, 0, 0.8);
+        }
+
+        @keyframes cageShake {
+            0% { transform: translate(4px, 1px) rotate(0deg); }
+            100% { transform: translate(-3px, -2px) rotate(1deg); }
+        }
+
+        .history-section {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            border-radius: 16px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+        .history-title {
+            font-size: 14px;
+            color: #637b94;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .history-list {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            min-height: 46px;
+            align-items: center;
+        }
+        .history-ball {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(0, 114, 255, 0.15);
+            border: 2px solid #0072ff;
+            color: #9cd6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: 0 0 10px rgba(0, 114, 255, 0.3);
+            animation: fadeInBall 0.4s ease-out;
+            opacity: 0.8;
+        }
+        .history-list .history-ball:last-child {
+            opacity: 1;
+            background: rgba(0, 240, 255, 0.2);
+            border-color: #00f0ff;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+        .history-empty {
+            color: #41566b;
+            font-size: 16px;
+            font-style: italic;
+        }
+
+        @keyframes fadeInBall {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 0.8; }
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .btn {
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 18px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover { 
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 15px 20px rgba(0,0,0,0.6);
+        }
+        
+        .btn:active { transform: translateY(-1px); }
+
+        .btn:disabled { 
+            background: #222 !important; 
+            color: #555 !important;
+            box-shadow: none !important;
+            cursor: not-allowed; 
+            transform: none !important; 
+            border: 1px solid #333 !important;
+        }
+        
+        #drawBtn { 
+            background: linear-gradient(135deg, #00f0ff 0%, #0072ff 100%); 
+            color: #02040a;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+        #drawBtn:hover { box-shadow: 0 0 25px rgba(0, 240, 255, 0.6); }
+
+        #shuffleBtn {
+            background: linear-gradient(135deg, #ff9900 0%, #ff5500 100%);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(255, 153, 0, 0.4);
+        }
+        #shuffleBtn:hover { box-shadow: 0 0 25px rgba(255, 153, 0, 0.6); }
+        
+        #autoBtn { 
+            background: linear-gradient(135deg, #1f3a60 0%, #0d1b2e 100%); 
+            color: #00f0ff;
+            font-weight: 700;
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 114, 255, 0.2);
+        }
+        #autoBtn:hover { 
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+            background: linear-gradient(135deg, #2a4f80 0%, #122744 100%);
+        }
+        
+        #autoBtn.running { 
+            background: linear-gradient(135deg, #0072ff 0%, #00f0ff 100%); 
+            color: #02040a;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.7);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        .checker-section {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 18px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+        }
+        .checker-section h3 { margin-top: 0; color: #8da2bb; font-size: 18px; font-weight: 500; margin-bottom: 15px; }
+        
+        .checker-input {
+            font-size: 24px;
+            font-weight: 700;
+            padding: 10px;
+            width: 140px;
+            text-align: center;
+            background: #02040a;
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            outline: none;
+            color: #fff;
+            transition: all 0.3s;
+        }
+        .checker-input:focus { 
+            border-color: #00f0ff; 
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+        
+        .checker-input::-webkit-outer-spin-button,
+        .checker-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .checker-result {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: 500;
+            min-height: 30px;
+        }
+        .status-yes { 
+            color: #00ff87; 
+            text-shadow: 0 0 10px rgba(0, 255, 135, 0.5);
+        }
+        .status-no { 
+            color: #ff3366; 
+            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+        }
+
+        .btn-reset { 
+            background-color: transparent; 
+            color: #637b94;
+            border: 1px solid rgba(99, 123, 148, 0.4);
+            font-size: 14px; 
+            padding: 8px 20px; 
+            margin-top: 10px; 
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-reset:hover { 
+            background-color: rgba(0, 240, 255, 0.05); 
+            border-color: #00f0ff;
+            color: #00f0ff;
+            transform: scale(1.05);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            margin-top: 30px;
+            background: #02040a;
+            padding: 15px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 240, 255, 0.05);
+        }
+        .cell {
+            background-color: rgba(255, 255, 255, 0.02);
+            color: #3a4d61;
+            padding: 12px 0;
+            font-size: 18px;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.01);
+        }
+        .cell.drawn {
+            background: linear-gradient(135deg, #0072ff 0%, #00f0ff 100%);
+            color: #02040a;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.7);
+            border: 1px solid #00f0ff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎲 BINGO 75 PARTY ROOM 6 🎲</h1>
+    <div class="stats">ออกไปแล้ว: <span id="count">0</span> / 75 ตัว</div>
+    
+    <div class="current-number" id="displayNum">-</div>
+
+    <div class="history-section">
+        <div class="history-title">⏱️ หมายเลขก่อนหน้านี้ (5 ลำดับล่าสุด)</div>
+        <div class="history-list" id="historyList">
+            <span class="history-empty">ยังไม่มีการสุ่มเลข</span>
+        </div>
+    </div>
+    
+    <div class="btn-group">
+        <button class="btn" id="shuffleBtn" onclick="shuffleCage()">🔀 เขย่าบิงโก</button>
+        <button class="btn" id="drawBtn" onclick="drawNumber()">⚡ สุ่มทีละเลข</button>
+        <button class="btn" id="autoBtn" onclick="toggleAuto()">🔄 สุ่มอัตโนมัติ</button>
+    </div>
+
+    <div class="checker-section">
+        <h3>🔍 ระบบตรวจสอบหมายเลขผู้ชนะ</h3>
+        <input type="number" class="checker-input" id="checkInput" placeholder="ใส่เลข" min="1" max="75" oninput="checkNumber()">
+        <div class="checker-result" id="checkResult"></div>
+    </div>
+    
+    <button class="btn btn-reset" onclick="resetGame()">🧹 เริ่มเกมใหม่</button>
+    
+    <div class="grid" id="board"></div>
+</div>
+
+<script>
+    let availableNumbers = [];
+    let drawnNumbers = [];
+    const totalNumbers = 75;
+    let autoTimer = null;
+    let clearInputTimer = null;
+    let audioCtx = null;
+
+    // ฟังก์ชันสับเปลี่ยนข้อมูลในอาเรย์เบื้องหลัง (Fisher-Yates Shuffle)
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    function initGame() {
+        stopAuto();
+        // 1. เตรียมเลข 1 ถึง 75
+        availableNumbers = Array.from({length: totalNumbers}, (_, i) => i + 1);
+        
+        // 2. [จุดสำคัญ] ทำการสับเปลี่ยนตัวเลขในกล่องไว้ล่วงหน้าทันทีตั้งแต่เปิดเว็บ/เริ่มเกมใหม่!
+        shuffleArray(availableNumbers);
+
+        drawnNumbers = [];
+        document.getElementById('displayNum').innerText = "-";
+        document.getElementById('count').innerText = "0";
+        document.getElementById('checkInput').value = "";
+        document.getElementById('checkResult').innerText = "";
+        document.getElementById('drawBtn').disabled = false;
+        document.getElementById('autoBtn').disabled = false;
+        document.getElementById('shuffleBtn').disabled = false;
+        updateHistoryUI();
+        createBoard();
+    }
+
+    function createBoard() {
+        const board = document.getElementById('board');
+        board.innerHTML = "";
+        for (let i = 1; i <= totalNumbers; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            cell.id = 'num-' + i;
+            cell.innerText = i;
+            board.appendChild(cell);
+        }
+    }
+
+    function playBallClackSound(volume = 0.3) {
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.type = Math.random() > 0.5 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(Math.random() * 300 + 150, audioCtx.currentTime);
+            
+            gainNode.gain.setValueAtTime(volume, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+        } catch(e) { console.log("Audio Error:", e); }
+    }
+
+    // ฟังก์ชันกดปุ่มเพื่อ "เขย่าสับเปลี่ยนลำดับกันใหม่อีกครั้ง" ระหว่างเกมแบบมีเอฟเฟกต์
+    function shuffleCage() {
+        const displayNum = document.getElementById('displayNum');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const drawBtn = document.getElementById('drawBtn');
+        const autoBtn = document.getElementById('autoBtn');
+
+        shuffleBtn.disabled = true;
+        drawBtn.disabled = true;
+        autoBtn.disabled = true;
+        displayNum.classList.add('shaking');
+
+        let duration = 2500; 
+        let intervalTime = 60;
+        let elapsed = 0;
+
+        let shuffleInterval = setInterval(() => {
+            displayNum.innerText = Math.floor(Math.random() * 75) + 1;
+            
+            if (Math.random() * elapsed < duration * 0.7) {
+                playBallClackSound(0.25);
+            }
+
+            elapsed += intervalTime;
+            if (elapsed >= duration) {
+                clearInterval(shuffleInterval);
+                
+                // สับเปลี่ยนลำดับกองตัวเลขที่เหลืออยู่อีกรอบนึงแบบสุ่มจริง
+                shuffleArray(availableNumbers);
+
+                displayNum.classList.remove('shaking');
+                displayNum.innerText = "-";
+                
+                shuffleBtn.disabled = false;
+                drawBtn.disabled = false;
+                autoBtn.disabled = false;
+            }
+        }, intervalTime);
+    }
+
+    // ฟังก์ชันดึงเลขตามลำดับที่เรียงล็อกคละกันไว้ตั้งแต่แรก (Sequential pull from Shuffled Array)
+    function drawNumber() {
+        if (availableNumbers.length === 0) {
+            alert("สุ่มครบ 75 หมายเลขแล้วครับ!");
+            stopAuto();
+            document.getElementById('drawBtn').disabled = true;
+            document.getElementById('autoBtn').disabled = true;
+            document.getElementById('shuffleBtn').disabled = true;
+            return;
+        }
+
+        playBallClackSound(0.4);
+
+        // ดึงตัวแรกสุดออกจากกองที่ถูก Shuffle ล่วงหน้าไว้แล้ว (ได้เลขคละกันแน่นอน ไม่เรียง 1-75)
+        const luckyNumber = availableNumbers.shift();
+        
+        drawnNumbers.push(luckyNumber);
+
+        document.getElementById('displayNum').innerText = luckyNumber;
+        document.getElementById('count').innerText = drawnNumbers.length;
+        
+        document.getElementById('num-' + luckyNumber).classList.add('drawn');
+
+        updateHistoryUI();
+        speakThai("เลขที่ออก " + luckyNumber);
+        
+        const inputVal = parseInt(document.getElementById('checkInput').value);
+        if (!isNaN(inputVal)) {
+            checkNumber();
+        }
+    }
+
+    function updateHistoryUI() {
+        const historyContainer = document.getElementById('historyList');
+        
+        if (drawnNumbers.length <= 1) {
+            if (drawnNumbers.length === 0) {
+                historyContainer.innerHTML = '<span class="history-empty">ยังไม่มีการสุ่มเลข</span>';
+                return;
+            }
+            historyContainer.innerHTML = '<span class="history-empty">รอออกเลขถัดไปเพื่อบันทึกประวัติ</span>';
+            return;
+        }
+
+        const pastNumbers = drawnNumbers.slice(0, -1);
+        const last5Past = pastNumbers.slice(-5);
+
+        historyContainer.innerHTML = "";
+        last5Past.forEach(num => {
+            const ball = document.createElement('div');
+            ball.className = 'history-ball';
+            ball.innerText = num;
+            historyContainer.appendChild(ball);
+        });
+    }
+
+    function checkNumber() {
+        const inputField = document.getElementById('checkInput');
+        const inputVal = parseInt(inputField.value);
+        const resultDiv = document.getElementById('checkResult');
+        
+        clearTimeout(clearInputTimer);
+
+        if (isNaN(inputVal)) return;
+
+        if (inputVal < 1 || inputVal > 75) {
+            resultDiv.innerHTML = "<span class='status-no'>⚠️ กรุณาใส่เลขระหว่าง 1 - 75</span>";
+            return;
+        }
+
+        const orderIndex = drawnNumbers.indexOf(inputVal);
+        
+        if (orderIndex !== -1) {
+            resultDiv.innerHTML = `<span class='status-yes'>✅ เลข ${inputVal} ออกไปแล้ว (ลำดับที่ ${orderIndex + 1})</span>`;
+        } else {
+            resultDiv.innerHTML = `<span class='status-no'>❌ เลข ${inputVal} ยังไม่ออก!</span>`;
+        }
+
+        clearInputTimer = setTimeout(() => {
+            inputField.value = "";
+        }, 2000);
+    }
+
+    function toggleAuto() {
+        const autoBtn = document.getElementById('autoBtn');
+        const drawBtn = document.getElementById('drawBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        
+        if (autoTimer === null) {
+            drawNumber();
+            autoTimer = setInterval(drawNumber, 3000);
+            autoBtn.innerText = "⏸️ หยุดสุ่มอัตโนมัติ";
+            autoBtn.classList.add('running');
+            drawBtn.disabled = true;
+            shuffleBtn.disabled = true;
+        } else {
+            stopAuto();
+        }
+    }
+
+    function stopAuto() {
+        if (autoTimer !== null) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+            const autoBtn = document.getElementById('autoBtn');
+            const drawBtn = document.getElementById('drawBtn');
+            const shuffleBtn = document.getElementById('shuffleBtn');
+            autoBtn.innerText = "🔄 สุ่มอัตโนมัติ";
+            autoBtn.classList.remove('running');
+            if (availableNumbers.length > 0) {
+                drawBtn.disabled = false;
+                shuffleBtn.disabled = false;
+            }
+        }
+    }
+
+    // ฟังก์ชันควบคุมเสียงภาษาไทยให้สมูท
+    function speakThai(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'th-TH';
+            utterance.rate = 0.95;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+
+    function resetGame() {
+        if(confirm("คุณต้องการเริ่มเกมใหม่และล้างข้อมูลทั้งหมดใช่ไหม?")) {
+            initGame();
+        }
+    }
+
+    // เริ่มรันระบบครั้งแรกตอนโหลดหน้าเว็บ
+    initGame();
+</script>
+</body>
+</html>
